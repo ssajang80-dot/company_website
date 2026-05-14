@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Vivid Consulting — 변화를 만드는 파트너</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;900&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --yellow:  #FFD600;
+      --orange:  #FF6B35;
+      --pink:    #FF3CAC;
+      --purple:  #784BA0;
+      --blue:    #2B86C5;
+      --teal:    #00C9B1;
+      --bg:      #FFFDF7;
+      --dark:    #1A1A2E;
+      --text:    #333348;
+      --muted:   #888899;
+      --border:  #EEEEF5;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Noto Sans KR', sans-serif;
+      font-weight: 300;
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 1.2rem 5vw;
+      background: rgba(255,253,247,0.88);
+      backdrop-filter: blur(16px);
+      border-bottom: 2px solid var(--yellow);
+    }
+    .logo {
+      font-family: 'Nunito', sans-serif;
+      font-weight: 900; font-size: 1.5rem;
+      letter-spacing: -0.02em; color: var(--dark);
+    }
+    .logo .dot { color: var(--orange); }
+    nav ul { list-style: none; display: flex; gap: 2rem; }
+    nav ul a {
+      color: var(--text); text-decoration: none;
+      font-weight: 600; font-size: 0.9rem;
+      padding: 0.35rem 0.8rem; border-radius: 2rem;
+      transition: background 0.2s, color 0.2s;
+    }
+    nav ul a:hover {
+      background: var(--yellow); color: var(--dark);
+    }
+    .nav-cta {
+      background: var(--orange) !important;
+      color: #fff !important;
+      padding: 0.5rem 1.2rem !important;
+    }
+    .nav-cta:hover { opacity: 0.85; background: var(--orange) !important; }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: flex; align-items: center;
+      padding: 8rem 5vw 5rem;
+      position: relative; overflow: hidden;
+    }
+    /* 배경 blob들 */
+    .blob {
+      position: absolute; border-radius: 50%;
+      filter: blur(80px); opacity: 0.35; pointer-events: none;
+      animation: float 8s ease-in-out infinite alternate;
+    }
+    .blob1 { width: 500px; height: 500px; background: var(--yellow); top: -100px; right: -100px; animation-duration: 9s; }
+    .blob2 { width: 350px; height: 350px; background: var(--pink);   bottom: -80px; left: -80px; animation-duration: 11s; }
+    .blob3 { width: 250px; height: 250px; background: var(--teal);   top: 40%; right: 20%; animation-duration: 7s; }
+    @keyframes float {
+      from { transform: translate(0, 0) scale(1); }
+      to   { transform: translate(30px, -20px) scale(1.05); }
+    }
+
+    .hero-content { position: relative; max-width: 700px; }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      background: var(--yellow); color: var(--dark);
+      font-weight: 700; font-size: 0.8rem; letter-spacing: 0.05em;
+      padding: 0.45rem 1rem; border-radius: 2rem; margin-bottom: 2rem;
+      text-transform: uppercase;
+      animation: popIn 0.5s cubic-bezier(0.34,1.56,0.64,1) both;
+    }
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.7); }
+      to   { opacity: 1; transform: scale(1); }
+    }
+    .hero h1 {
+      font-family: 'Nunito', sans-serif;
+      font-size: clamp(2.8rem, 7vw, 5.2rem);
+      font-weight: 900; line-height: 1.08;
+      letter-spacing: -0.03em; color: var(--dark);
+      animation: slideUp 0.6s 0.1s ease both;
+    }
+    .hero h1 .highlight {
+      position: relative; display: inline-block;
+      color: var(--orange);
+    }
+    .hero h1 .highlight::after {
+      content: '';
+      position: absolute; left: 0; bottom: 4px; right: 0; height: 8px;
+      background: var(--yellow); z-index: -1; border-radius: 4px;
+    }
+    .hero p {
+      margin-top: 1.5rem; max-width: 520px;
+      color: var(--muted); font-size: 1.1rem; line-height: 1.75;
+      animation: slideUp 0.6s 0.2s ease both;
+    }
+    .hero-cta {
+      display: flex; gap: 1rem; margin-top: 2.5rem; flex-wrap: wrap;
+      animation: slideUp 0.6s 0.3s ease both;
+    }
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .btn-main {
+      background: var(--dark); color: #fff;
+      padding: 0.9rem 2.2rem; border-radius: 3rem;
+      text-decoration: none; font-weight: 700; font-size: 1rem;
+      transition: transform 0.2s, box-shadow 0.2s;
+      box-shadow: 4px 4px 0 var(--orange);
+    }
+    .btn-main:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--orange); }
+    .btn-outline {
+      border: 2px solid var(--dark); color: var(--dark);
+      padding: 0.9rem 2.2rem; border-radius: 3rem;
+      text-decoration: none; font-weight: 700; font-size: 1rem;
+      transition: background 0.2s, color 0.2s;
+    }
+    .btn-outline:hover { background: var(--dark); color: #fff; }
+
+    /* 히어로 플로팅 카드 */
+    .hero-cards {
+      position: absolute; right: 5vw; top: 50%; transform: translateY(-50%);
+      display: flex; flex-direction: column; gap: 1rem;
+      animation: slideUp 0.7s 0.4s ease both;
+    }
+    .mini-card {
+      background: #fff; border-radius: 1rem;
+      padding: 1rem 1.3rem; min-width: 200px;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+      border-left: 4px solid var(--orange);
+      display: flex; align-items: center; gap: 0.8rem;
+    }
+    .mini-card:nth-child(2) { border-left-color: var(--pink); margin-left: 2rem; }
+    .mini-card:nth-child(3) { border-left-color: var(--teal); }
+    .mini-icon { font-size: 1.5rem; }
+    .mini-card strong { display: block; font-weight: 700; color: var(--dark); font-size: 0.9rem; }
+    .mini-card span { font-size: 0.78rem; color: var(--muted); }
+
+    /* ── MARQUEE ── */
+    .marquee-wrap {
+      background: var(--dark); padding: 1rem 0; overflow: hidden;
+      border-top: 3px solid var(--yellow);
+      border-bottom: 3px solid var(--yellow);
+    }
+    .marquee-track {
+      display: flex; gap: 3rem; width: max-content;
+      animation: marquee 20s linear infinite;
+    }
+    @keyframes marquee {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }
+    }
+    .marquee-item {
+      font-family: 'Nunito', sans-serif; font-weight: 900;
+      font-size: 1rem; letter-spacing: 0.08em; text-transform: uppercase;
+      color: var(--yellow); white-space: nowrap;
+      display: flex; align-items: center; gap: 1rem;
+    }
+    .marquee-item .sep { color: var(--orange); font-size: 1.2rem; }
+
+    /* ── SERVICES ── */
+    #services { padding: 7rem 5vw; }
+    .section-header { text-align: center; margin-bottom: 4rem; }
+    .section-chip {
+      display: inline-block;
+      background: var(--teal); color: #fff;
+      font-weight: 700; font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase;
+      padding: 0.35rem 1rem; border-radius: 2rem; margin-bottom: 1rem;
+    }
+    .section-title {
+      font-family: 'Nunito', sans-serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 900; color: var(--dark);
+      letter-spacing: -0.02em; line-height: 1.15;
+    }
+    .section-sub {
+      margin-top: 0.8rem; color: var(--muted);
+      font-size: 1rem; max-width: 500px; margin-left: auto; margin-right: auto;
+    }
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+    .service-card {
+      border-radius: 1.5rem; padding: 2.2rem;
+      position: relative; overflow: hidden;
+      transition: transform 0.3s;
+      cursor: default;
+    }
+    .service-card:hover { transform: translateY(-6px) rotate(-0.5deg); }
+    .sc1 { background: #FFF3D6; border: 2px solid var(--yellow); }
+    .sc2 { background: #FFE8E0; border: 2px solid var(--orange); }
+    .sc3 { background: #FFE0F5; border: 2px solid var(--pink); }
+    .sc4 { background: #E5F5FF; border: 2px solid var(--blue); }
+    .sc5 { background: #E0FBF7; border: 2px solid var(--teal); }
+    .sc6 { background: #EDE5FF; border: 2px solid var(--purple); }
+    .service-card .s-icon { font-size: 2.5rem; margin-bottom: 1.2rem; }
+    .service-card h3 {
+      font-family: 'Nunito', sans-serif;
+      font-size: 1.2rem; font-weight: 900; color: var(--dark); margin-bottom: 0.6rem;
+    }
+    .service-card p { color: var(--text); font-size: 0.9rem; line-height: 1.7; }
+    .s-num {
+      position: absolute; right: 1.5rem; top: 1.2rem;
+      font-family: 'Nunito', sans-serif; font-size: 3rem; font-weight: 900;
+      color: rgba(0,0,0,0.06); line-height: 1;
+    }
+
+    /* ── PROCESS ── */
+    #process {
+      padding: 7rem 5vw;
+      background: var(--dark);
+      position: relative; overflow: hidden;
+    }
+    #process::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: repeating-linear-gradient(
+        45deg, rgba(255,214,0,0.03) 0, rgba(255,214,0,0.03) 1px,
+        transparent 1px, transparent 40px
+      );
+    }
+    #process .section-chip { background: var(--yellow); color: var(--dark); }
+    #process .section-title { color: #fff; }
+    #process .section-sub { color: rgba(255,255,255,0.5); }
+    .process-steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.5rem; margin-top: 3.5rem; position: relative;
+    }
+    .step-card {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 1.5rem; padding: 2rem;
+      position: relative; overflow: hidden;
+      transition: background 0.3s;
+    }
+    .step-card:hover { background: rgba(255,255,255,0.09); }
+    .step-num {
+      font-family: 'Nunito', sans-serif; font-weight: 900;
+      font-size: 3.5rem; line-height: 1;
+      margin-bottom: 1rem;
+    }
+    .step-card:nth-child(1) .step-num { color: var(--yellow); }
+    .step-card:nth-child(2) .step-num { color: var(--orange); }
+    .step-card:nth-child(3) .step-num { color: var(--pink); }
+    .step-card:nth-child(4) .step-num { color: var(--teal); }
+    .step-card h3 {
+      font-family: 'Nunito', sans-serif; font-weight: 900;
+      font-size: 1.1rem; color: #fff; margin-bottom: 0.6rem;
+    }
+    .step-card p { color: rgba(255,255,255,0.5); font-size: 0.88rem; line-height: 1.7; }
+
+    /* ── STATS ── */
+    #stats { padding: 6rem 5vw; }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.5rem; margin-top: 3.5rem;
+    }
+    .stat-card {
+      border-radius: 1.5rem; padding: 2.5rem;
+      text-align: center; border: 2px solid var(--border);
+      background: #fff; transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .stat-card:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(0,0,0,0.08); }
+    .stat-num {
+      font-family: 'Nunito', sans-serif; font-size: 3.5rem; font-weight: 900;
+      line-height: 1; margin-bottom: 0.5rem;
+    }
+    .stat-card:nth-child(1) .stat-num { color: var(--orange); }
+    .stat-card:nth-child(2) .stat-num { color: var(--pink); }
+    .stat-card:nth-child(3) .stat-num { color: var(--blue); }
+    .stat-card:nth-child(4) .stat-num { color: var(--teal); }
+    .stat-label { color: var(--muted); font-size: 0.9rem; font-weight: 500; }
+
+    /* ── TEAM ── */
+    #team { padding: 7rem 5vw; background: #FFFDF7; }
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.5rem; margin-top: 3.5rem;
+    }
+    .team-card {
+      border-radius: 1.5rem; overflow: hidden;
+      border: 2px solid var(--border);
+      background: #fff;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .team-card:hover { transform: translateY(-6px); box-shadow: 0 16px 48px rgba(0,0,0,0.1); }
+    .team-color-bar { height: 8px; }
+    .tc1 { background: linear-gradient(90deg, var(--yellow), var(--orange)); }
+    .tc2 { background: linear-gradient(90deg, var(--orange), var(--pink)); }
+    .tc3 { background: linear-gradient(90deg, var(--pink), var(--purple)); }
+    .tc4 { background: linear-gradient(90deg, var(--teal), var(--blue)); }
+    .team-body { padding: 1.8rem; text-align: center; }
+    .team-avatar {
+      width: 80px; height: 80px; border-radius: 50%;
+      margin: 0 auto 1rem;
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Nunito', sans-serif; font-size: 1.8rem; font-weight: 900; color: #fff;
+    }
+    .av1 { background: linear-gradient(135deg, var(--yellow), var(--orange)); }
+    .av2 { background: linear-gradient(135deg, var(--orange), var(--pink)); }
+    .av3 { background: linear-gradient(135deg, var(--pink), var(--purple)); }
+    .av4 { background: linear-gradient(135deg, var(--teal), var(--blue)); }
+    .team-card h3 {
+      font-family: 'Nunito', sans-serif; font-weight: 900;
+      font-size: 1.1rem; color: var(--dark);
+    }
+    .team-role {
+      display: inline-block; margin-top: 0.4rem;
+      background: var(--border); color: var(--muted);
+      font-size: 0.75rem; font-weight: 700; letter-spacing: 0.08em;
+      text-transform: uppercase; padding: 0.25rem 0.7rem; border-radius: 2rem;
+    }
+    .team-card p { color: var(--muted); font-size: 0.85rem; line-height: 1.6; margin-top: 0.8rem; }
+
+    /* ── CONTACT ── */
+    #contact {
+      padding: 7rem 5vw;
+      background: linear-gradient(135deg, var(--orange) 0%, var(--pink) 50%, var(--purple) 100%);
+      text-align: center; position: relative; overflow: hidden;
+    }
+    #contact::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='30' cy='30' r='2' fill='rgba(255,255,255,0.1)'/%3E%3C/svg%3E") repeat;
+    }
+    .contact-inner { position: relative; max-width: 700px; margin: 0 auto; }
+    #contact .section-chip { background: rgba(255,255,255,0.2); color: #fff; }
+    #contact .section-title { color: #fff; font-size: clamp(2rem, 5vw, 3.5rem); }
+    #contact .section-sub { color: rgba(255,255,255,0.75); max-width: 480px; margin: 0.8rem auto 0; }
+    .contact-email {
+      display: inline-block; margin-top: 2.5rem;
+      font-family: 'Nunito', sans-serif; font-size: 1.8rem; font-weight: 900;
+      color: var(--yellow); text-decoration: none;
+      border-bottom: 3px solid rgba(255,214,0,0.4);
+      transition: border-color 0.2s;
+    }
+    .contact-email:hover { border-color: var(--yellow); }
+    .contact-info {
+      display: flex; justify-content: center; gap: 2rem; flex-wrap: wrap;
+      margin-top: 2.5rem;
+    }
+    .info-chip {
+      background: rgba(255,255,255,0.15); color: #fff;
+      padding: 0.6rem 1.4rem; border-radius: 2rem;
+      font-size: 0.9rem; font-weight: 600;
+      backdrop-filter: blur(8px);
+    }
+    .social-links { display: flex; justify-content: center; gap: 1rem; margin-top: 2rem; }
+    .social-links a {
+      width: 44px; height: 44px; border-radius: 50%;
+      background: rgba(255,255,255,0.15);
+      display: flex; align-items: center; justify-content: center;
+      text-decoration: none; font-size: 1.2rem;
+      transition: background 0.2s, transform 0.2s;
+      backdrop-filter: blur(8px);
+    }
+    .social-links a:hover { background: rgba(255,255,255,0.3); transform: scale(1.1); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--dark);
+      padding: 2rem 5vw;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;
+    }
+    .footer-logo {
+      font-family: 'Nunito', sans-serif; font-weight: 900;
+      font-size: 1.2rem; color: #fff;
+    }
+    .footer-logo .dot { color: var(--yellow); }
+    footer p { color: rgba(255,255,255,0.35); font-size: 0.8rem; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      .hero-cards { display: none; }
+    }
+    @media (max-width: 640px) {
+      nav ul { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="logo">Vivid<span class="dot">.</span>Consulting</div>
+    <ul>
+      <li><a href="#services">서비스</a></li>
+      <li><a href="#process">프로세스</a></li>
+      <li><a href="#team">팀</a></li>
+      <li><a href="#contact" class="nav-cta">무료 상담</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="blob blob1"></div>
+    <div class="blob blob2"></div>
+    <div class="blob blob3"></div>
+    <div class="hero-content">
+      <div class="hero-badge">✦ 2025 최고의 컨설팅 파트너</div>
+      <h1>성장의 <span class="highlight">비결</span>을<br/>함께 찾습니다</h1>
+      <p>Vivid Consulting은 기업의 핵심 문제를 빠르고 정확하게 진단하고, 실행 가능한 전략으로 변화를 이끌어 냅니다.</p>
+      <div class="hero-cta">
+        <a href="#contact" class="btn-main">무료 상담 신청하기</a>
+        <a href="#services" class="btn-outline">서비스 보기</a>
+      </div>
+    </div>
+    <div class="hero-cards">
+      <div class="mini-card">
+        <div class="mini-icon">🚀</div>
+        <div>
+          <strong>매출 평균 34% 상승</strong>
+          <span>전략 컨설팅 성과</span>
+        </div>
+      </div>
+      <div class="mini-card">
+        <div class="mini-icon">💡</div>
+        <div>
+          <strong>200+ 프로젝트 완료</strong>
+          <span>다양한 산업 경험</span>
+        </div>
+      </div>
+      <div class="mini-card">
+        <div class="mini-icon">⭐</div>
+        <div>
+          <strong>고객 만족도 98%</strong>
+          <span>지속적인 파트너십</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MARQUEE -->
+  <div class="marquee-wrap">
+    <div class="marquee-track">
+      <span class="marquee-item">경영 전략 <span class="sep">✦</span></span>
+      <span class="marquee-item">조직 혁신 <span class="sep">✦</span></span>
+      <span class="marquee-item">마케팅 컨설팅 <span class="sep">✦</span></span>
+      <span class="marquee-item">디지털 전환 <span class="sep">✦</span></span>
+      <span class="marquee-item">재무 전략 <span class="sep">✦</span></span>
+      <span class="marquee-item">인사 컨설팅 <span class="sep">✦</span></span>
+      <span class="marquee-item">브랜드 전략 <span class="sep">✦</span></span>
+      <span class="marquee-item">시장 분석 <span class="sep">✦</span></span>
+      <!-- 루프용 복사 -->
+      <span class="marquee-item">경영 전략 <span class="sep">✦</span></span>
+      <span class="marquee-item">조직 혁신 <span class="sep">✦</span></span>
+      <span class="marquee-item">마케팅 컨설팅 <span class="sep">✦</span></span>
+      <span class="marquee-item">디지털 전환 <span class="sep">✦</span></span>
+      <span class="marquee-item">재무 전략 <span class="sep">✦</span></span>
+      <span class="marquee-item">인사 컨설팅 <span class="sep">✦</span></span>
+      <span class="marquee-item">브랜드 전략 <span class="sep">✦</span></span>
+      <span class="marquee-item">시장 분석 <span class="sep">✦</span></span>
+    </div>
+  </div>
+
+  <!-- SERVICES -->
+  <section id="services">
+    <div class="section-header">
+      <div class="section-chip">Our Services</div>
+      <h2 class="section-title">다양한 분야의<br/>전문 컨설팅</h2>
+      <p class="section-sub">각 분야 전문가들이 기업 맞춤형 솔루션을 제공합니다.</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card sc1">
+        <div class="s-num">01</div>
+        <div class="s-icon">📈</div>
+        <h3>경영 전략 컨설팅</h3>
+        <p>시장 분석, 경쟁사 벤치마킹, 중장기 성장 로드맵 수립으로 기업의 방향성을 명확히 합니다.</p>
+      </div>
+      <div class="service-card sc2">
+        <div class="s-num">02</div>
+        <div class="s-icon">🏢</div>
+        <h3>조직 혁신 컨설팅</h3>
+        <p>비효율적인 조직 구조를 진단하고 성과 중심의 애자일 조직으로 전환을 지원합니다.</p>
+      </div>
+      <div class="service-card sc3">
+        <div class="s-num">03</div>
+        <div class="s-icon">📣</div>
+        <h3>마케팅 & 브랜드 전략</h3>
+        <p>타깃 고객 분석부터 채널별 마케팅 전략, 브랜드 포지셔닝까지 통합적으로 설계합니다.</p>
+      </div>
+      <div class="service-card sc4">
+        <div class="s-num">04</div>
+        <div class="s-icon">💻</div>
+        <h3>디지털 전환 (DX)</h3>
+        <p>업무 자동화, 데이터 기반 의사결정 체계 구축으로 디지털 경쟁력을 높입니다.</p>
+      </div>
+      <div class="service-card sc5">
+        <div class="s-num">05</div>
+        <div class="s-icon">💰</div>
+        <h3>재무 전략 컨설팅</h3>
+        <p>비용 구조 최적화, 투자 우선순위 결정, 재무 리스크 관리 방안을 제시합니다.</p>
+      </div>
+      <div class="service-card sc6">
+        <div class="s-num">06</div>
+        <div class="s-icon">👥</div>
+        <h3>인사 & 조직문화</h3>
+        <p>핵심 인재 유치·유지 전략과 건강한 조직문화 구축 프로그램을 설계합니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section id="process">
+    <div class="section-header">
+      <div class="section-chip">How We Work</div>
+      <h2 class="section-title">명확한 프로세스로<br/>확실한 결과</h2>
+      <p class="section-sub">4단계 컨설팅 방법론으로 빠르고 효과적인 변화를 만들어냅니다.</p>
+    </div>
+    <div class="process-steps">
+      <div class="step-card">
+        <div class="step-num">01</div>
+        <h3>진단 & 분석</h3>
+        <p>현황 파악 인터뷰와 데이터 분석으로 기업의 핵심 과제를 정확히 진단합니다.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">02</div>
+        <h3>전략 수립</h3>
+        <p>진단 결과를 바탕으로 우선순위가 명확한 실행 전략과 로드맵을 설계합니다.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">03</div>
+        <h3>실행 지원</h3>
+        <p>전략이 현장에서 실제로 작동하도록 실행 단계 전반에 걸쳐 긴밀히 지원합니다.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">04</div>
+        <h3>성과 측정</h3>
+        <p>KPI 기반으로 성과를 지속 모니터링하고 피드백 루프를 통해 전략을 개선합니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <section id="stats">
+    <div class="section-header">
+      <div class="section-chip">Our Impact</div>
+      <h2 class="section-title">숫자로 증명합니다</h2>
+    </div>
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-num">200<sup style="font-size:1.5rem">+</sup></div>
+        <div class="stat-label">완료 프로젝트</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">98<sup style="font-size:1.5rem">%</sup></div>
+        <div class="stat-label">고객 재계약률</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">34<sup style="font-size:1.5rem">%</sup></div>
+        <div class="stat-label">평균 매출 성장</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">12<sup style="font-size:1.5rem">년</sup></div>
+        <div class="stat-label">업계 경력</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TEAM -->
+  <section id="team">
+    <div class="section-header">
+      <div class="section-chip">Our Experts</div>
+      <h2 class="section-title">각 분야 최고의<br/>전문가 팀</h2>
+      <p class="section-sub">실전 경험을 갖춘 컨설턴트들이 함께합니다.</p>
+    </div>
+    <div class="team-grid">
+      <div class="team-card">
+        <div class="team-color-bar tc1"></div>
+        <div class="team-body">
+          <div class="team-avatar av1">김</div>
+          <h3>김민준</h3>
+          <div class="team-role">대표 컨설턴트</div>
+          <p>McKinsey 출신. 15년간 국내외 50여 개 기업 경영 전략 자문.</p>
+        </div>
+      </div>
+      <div class="team-card">
+        <div class="team-color-bar tc2"></div>
+        <div class="team-body">
+          <div class="team-avatar av2">이</div>
+          <h3>이서연</h3>
+          <div class="team-role">마케팅 전략</div>
+          <p>P&G · 카카오 마케팅 총괄 경력. 브랜드·퍼포먼스 마케팅 전문.</p>
+        </div>
+      </div>
+      <div class="team-card">
+        <div class="team-color-bar tc3"></div>
+        <div class="team-body">
+          <div class="team-avatar av3">박</div>
+          <h3>박지호</h3>
+          <div class="team-role">조직 & HR 컨설턴트</div>
+          <p>삼성·LG 조직혁신 프로젝트 다수. 인재 전략·문화 변혁 전문.</p>
+        </div>
+      </div>
+      <div class="team-card">
+        <div class="team-color-bar tc4"></div>
+        <div class="team-body">
+          <div class="team-avatar av4">최</div>
+          <h3>최예린</h3>
+          <div class="team-role">디지털 전환 리드</div>
+          <p>AWS 파트너 출신. DX 전략 설계부터 실행까지 전 단계 지원.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="contact-inner">
+      <div class="section-chip">Get Started</div>
+      <h2 class="section-title">지금 바로<br/>시작하세요</h2>
+      <p class="section-sub">첫 상담은 무료입니다. 고민을 말씀해 주시면 최적의 솔루션을 제안해 드립니다.</p>
+      <a href="mailto:hello@vividconsulting.kr" class="contact-email">hello@vividconsulting.kr</a>
+      <div class="contact-info">
+        <div class="info-chip">📍 서울 강남구 테헤란로 123</div>
+        <div class="info-chip">📞 02-1234-5678</div>
+        <div class="info-chip">🕘 평일 09:00 – 18:00</div>
+      </div>
+      <div class="social-links">
+        <a href="#" title="LinkedIn">💼</a>
+        <a href="#" title="Instagram">📸</a>
+        <a href="#" title="YouTube">▶️</a>
+        <a href="#" title="Blog">✍️</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-logo">Vivid<span class="dot">.</span>Consulting</div>
+    <p>© 2025 Vivid Consulting. All rights reserved.</p>
+    <p style="color:rgba(255,255,255,0.25); font-size:0.75rem;">사업자등록번호 123-45-67890</p>
+  </footer>
+
+</body>
+</html>
